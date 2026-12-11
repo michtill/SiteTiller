@@ -76,3 +76,15 @@ test('AI-33: provider adapters use separate auth and reject provider errors with
     (e) => !String(e).includes('key-A'),
   );
 });
+test('AI-33: every default model of the code is one the bundled recommendations still name, so a retired model cannot stay the default', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const named = new Set(
+    [
+      ...(await readFile(new URL('../../../packages/models/recommended-sets.json', import.meta.url), 'utf8')).matchAll(
+        /"model":\s*"([^"]+)"/g,
+      ),
+    ].map((m) => m[1]),
+  );
+  for (const [provider, models] of Object.entries(defaults))
+    for (const model of Object.values(models)) assert.ok(named.has(model), provider + ': ' + model);
+});

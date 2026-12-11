@@ -8,7 +8,7 @@ export type Slot = { provider: Provider; key: string; highModel: string; lowMode
 export const defaults = {
   openai: { highModel: 'gpt-6.1-sol', lowModel: 'gpt-6-luna' },
   anthropic: { highModel: 'claude-sonnet-5-5', lowModel: 'claude-sonnet-5-5' },
-  gemini: { highModel: 'gemini-4-argon', lowModel: 'gemini-3.8-flash' },
+  gemini: { highModel: 'gemini-4-carbon', lowModel: 'gemini-3.8-flash' },
 };
 export function roleSlot(slots: Slot[], role: 'design' | 'build' | 'review') {
   const configured = slots.filter((s) => s.key);

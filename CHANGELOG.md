@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org). Each release is tagged `v<version>`.
 
+## 1.4.6
+
+- AI models: the default Google model is Gemini 4 Carbon instead of Gemini 4 Argon, which Google retires on 2026-12-15.
+- Recommendations from SiteTiller-advice revision 7.
+
 ## 1.4.5
 
 - E-mails: Settings → E-mails chooses the sending service, the own SMTP server (the default, existing instances keep it), Brevo or Resend. Brevo and Resend send over HTTPS, so e-mail also works where the hosting blocks outgoing SMTP (e.g. Railway); the API key is stored encrypted and never shown, and the network policy lets through only POST to their two fixed API addresses.

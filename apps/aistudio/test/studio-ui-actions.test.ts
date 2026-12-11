@@ -232,14 +232,21 @@ test('HI-01: real Studio UI menu, language priority, responsive tabs, version ac
     await page.locator('#delete-preview').click();
     // The library's layout in the editor's dark colours (packages/ui/colors.css; its styles load as a file).
     assert.deepEqual(
-      await page
-        .locator('dialog.ui-confirm')
-        .evaluate((d) => [
+      await page.locator('dialog.ui-confirm').evaluate((d) => {
+        // The buttons sit at the right end of the footer, whatever keyword the browser reports for it.
+        const footer = d.querySelector('footer').getBoundingClientRect(),
+          buttons = [...d.querySelectorAll('footer button')].map((b) => b.getBoundingClientRect());
+        return [
           getComputedStyle(d).backgroundColor,
-          getComputedStyle(d.querySelector('footer')).justifyContent,
+          Math.abs(
+            footer.right -
+              parseFloat(getComputedStyle(d.querySelector('footer')).paddingRight) -
+              Math.max(...buttons.map((b) => b.right)),
+          ) < 1,
           getComputedStyle(d.querySelector('.ui-confirm-ok')).backgroundColor,
-        ]),
-      ['rgb(24, 26, 34)', 'flex-end', 'rgb(185, 207, 140)'],
+        ];
+      }),
+      ['rgb(24, 26, 34)', true, 'rgb(185, 207, 140)'],
     );
     await page.locator('dialog.ui-confirm .ui-confirm-ok').click();
     await page.waitForFunction(() => !document.querySelector('.saved-draft-card'));

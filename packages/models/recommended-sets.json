@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "revision": 7,
-  "date": "2026-11-30",
+  "revision": 9,
+  "date": "2026-12-28",
   "default": "performance",
   "sets": {
     "performance": {
@@ -29,7 +29,7 @@
           },
           {
             "provider": "gemini",
-            "model": "gemini-3.8-flash"
+            "model": "gemini-helium"
           }
         ],
         "ui": [
@@ -43,7 +43,7 @@
           },
           {
             "provider": "gemini",
-            "model": "gemini-3.8-flash"
+            "model": "gemini-helium"
           },
           {
             "provider": "gemini",
@@ -71,7 +71,7 @@
         "escalation": [
           {
             "provider": "openai",
-            "model": "gpt-6.2-astra",
+            "model": "gpt-6.3-astra",
             "effort": "high"
           },
           {
@@ -94,7 +94,7 @@
           },
           {
             "provider": "gemini",
-            "model": "gemini-3-pro-image"
+            "model": "gemini-nano-banana-3"
           }
         ],
         "fast": [
@@ -104,7 +104,7 @@
           },
           {
             "provider": "gemini",
-            "model": "gemini-nano-banana-2.1"
+            "model": "gemini-nano-banana-3"
           },
           {
             "provider": "gemini",
@@ -134,7 +134,7 @@
           },
           {
             "provider": "gemini",
-            "model": "gemini-3.8-flash"
+            "model": "gemini-helium"
           }
         ],
         "ui": [
@@ -144,7 +144,7 @@
           },
           {
             "provider": "gemini",
-            "model": "gemini-3.8-flash"
+            "model": "gemini-helium"
           },
           {
             "provider": "openai",
@@ -168,7 +168,7 @@
         "escalation": [
           {
             "provider": "anthropic",
-            "model": "claude-opus-5-5",
+            "model": "claude-opus-5-6",
             "effort": "high"
           },
           {
@@ -187,7 +187,7 @@
         "precise": [
           {
             "provider": "gemini",
-            "model": "gemini-nano-banana-2.1"
+            "model": "gemini-nano-banana-3"
           },
           {
             "provider": "openai",
@@ -197,7 +197,7 @@
         "fast": [
           {
             "provider": "gemini",
-            "model": "gemini-nano-banana-2.1"
+            "model": "gemini-nano-banana-3"
           },
           {
             "provider": "openai",

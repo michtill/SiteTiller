@@ -160,6 +160,16 @@ test('HI-03: save freezes external Editor changes at save time without changing 
       await project.git(['rev-parse', loaded.commit + ':site']),
       await project.git(['rev-parse', draft.commit + ':site']),
     );
+    // A saved state that fails the static check leaves the draft unchanged and says why.
+    const current = await project.head();
+    await project.write({ 'site/templates/home.txt': html.replace('book.pdf', 'missing.pdf') });
+    const broken = await project.commit('Broken link');
+    await assert.rejects(
+      restoreProduction(project, project, broken, broken),
+      /Vybraná verze neprošla kontrolou: .*missing\.pdf \(site\/index\.html\)/,
+    );
+    assert.equal(await project.head(), broken);
+    await project.git(['reset', '--hard', current]);
     assert.equal(await production.head(), initial);
     assert.match(await renderCmsPage('site/index.html', await project.committedFiles(draft.commit)), /Saved now/);
   }));

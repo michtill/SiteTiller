@@ -17,7 +17,7 @@ export async function restoreProduction(work: Project, production: Project, comm
       await writeFile(safeSitePath(temporary, path), await production.binary(commit, path));
     }
     const tests = staticChecks(files);
-    if (!tests.passed) throw Error('Vybraná verze neprošla kontrolou.');
+    if (!tests.passed) throw Error('Vybraná verze neprošla kontrolou: ' + tests.errors.join('; '));
     await draft.git(['add', 'site']);
     await draft.git(['commit', '--allow-empty', '-m', 'Načtení publikované verze ' + commit.slice(0, 8)]);
     const result = await draft.head();

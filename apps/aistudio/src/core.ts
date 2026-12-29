@@ -63,6 +63,22 @@ export function parseJSON(text: string) {
     throw new Error('Model nevrátil platný JSON. Změny nebyly publikovány.');
   }
 }
+const baseTag = /<base\b[^>]*>/gi;
+// Links resolve as in a browser: from the page address, or from its first <base href>. A base on another origin is
+// not used, the website policy (base-uri 'self') blocks it.
+function documentBase(html: string, page: string) {
+  const markup = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[\s\S]*?<\/\1\s*>/gi, '');
+  for (const [tag] of markup.matchAll(baseTag)) {
+    const href = tag.match(/\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i);
+    if (!href) continue;
+    try {
+      const base = new URL(href[1] ?? href[2] ?? href[3], page);
+      if (base.origin === new URL(page).origin) return base.href;
+    } catch {}
+    return page;
+  }
+  return page;
+}
 export function validateFiles(files: Record<string, string>) {
   const errors: string[] = [],
     html = files['site/index.html'];
@@ -77,12 +93,13 @@ export function validateFiles(files: Record<string, string>) {
         errors.push('Neúplný HTML dokument: ' + name);
       if (!/<title>.+?<\/title>/s.test(text)) errors.push('Chybí název stránky: ' + name);
       if (!/name=["']viewport["']/.test(text)) errors.push('Chybí responzivní viewport: ' + name);
-      for (const match of text.matchAll(/(?:src|href)=["']([^"']+)["']/g)) {
+      const base = documentBase(text, 'https://site.invalid/' + name.slice(5));
+      for (const match of text.replace(baseTag, '').matchAll(/(?:src|href)=["']([^"']+)["']/g)) {
         const url = match[1];
         if (/^(https?:|data:|mailto:|tel:|\/\/|#|\?)/i.test(url)) continue;
         let target: string;
         try {
-          const resolved = new URL(url, 'https://site.invalid/' + name.slice(5));
+          const resolved = new URL(url, base);
           if (resolved.protocol !== 'https:' || resolved.hostname !== 'site.invalid') throw Error();
           target =
             cmsSnapshotAsset(decodeURIComponent(resolved.pathname).slice(1), files) ||

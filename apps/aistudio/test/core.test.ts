@@ -52,6 +52,34 @@ test('AI-18: tests catch missing local assets', () => {
     '<!doctype html><html><head><title>X</title><meta name="viewport"><link href="missing.css"></head><body></body></html>';
   assert.ok(validateFiles({ 'site/index.html': html }).some((s) => s.includes('missing.css')));
 });
+test('AI-18: local references resolve from <base href> as in a browser', () => {
+  const page = (head: string, body: string) =>
+      '<!doctype html><html><head><title>X</title><meta name="viewport">' +
+      head +
+      '</head><body>' +
+      body +
+      '</body></html>',
+    check = (head: string, body = '<img src="assets/badge.png">') =>
+      validateFiles({
+        'site/index.html': page('', ''),
+        'site/about/me/index.html': page(head, body),
+        'site/assets/badge.png': '[Binary image asset]',
+      });
+  assert.deepEqual(check('<base href="/">'), []);
+  assert.deepEqual(check("<base target='_self'><base href='../../'>"), []);
+  // The base address itself is not a page of the website.
+  assert.deepEqual(check('<base href="/assets/">', '<img src="badge.png">'), []);
+  assert.deepEqual(check('<base href="/">', '<img src="assets/missing.png">'), [
+    'Chybí místní soubor assets/missing.png (site/about/me/index.html).',
+  ]);
+  for (const head of [
+    '',
+    '<!-- <base href="/"> -->',
+    '<script>"<base href=/>"</script>',
+    '<base href="https://example.com/">',
+  ])
+    assert.equal(check(head).length, 1, head);
+});
 test('AI-33: provider adapters use separate auth and reject provider errors without leaking key', async () => {
   let captured: any;
   const fetcher: any = async (url: any, options: any) => {

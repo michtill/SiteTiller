@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org). Each release is tagged `v<version>`.
 
+## 1.4.7
+
+- Technical check: local links resolve from the page's `<base href>`, as in a browser. An existing file is no longer reported missing on a page with `<base href="/">`.
+- Loading a published version or a saved draft that fails the check now says why.
+- Recommendations from SiteTiller-advice revision 9.
+
 ## 1.4.6
 
 - AI models: the default Google model is Gemini 4 Carbon instead of Gemini 4 Argon, which Google retires on 2026-12-15.
